@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Special Gift For Gi.💖</title>
+
+<!-- BOOTSTRAP -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+body {
+    background: linear-gradient(135deg, #ffd6e8, #fff0f6);
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* CARD */
+.card {
+    border-radius: 25px;
+    box-shadow: 0 15px 35px rgba(255,105,180,.35);
+    text-align: left;
+}
+
+/* MEDIA */
+img, video {
+    width: 100%;
+    max-width: 100%;
+    border-radius: 15px;
+}
+
+/* MUSIC PLAYER */
+.music-player {
+    background: #ffe4ef;
+    border-radius: 20px;
+    padding: 15px;
+}
+
+.play-btn {
+    width: clamp(55px, 12vw, 65px);
+    height: clamp(55px, 12vw, 65px);
+    background: #ff69b4;
+    border-radius: 50%;
+    border: none;
+    color: white;
+    font-size: clamp(22px, 6vw, 28px);
+}
+
+/* PROGRESS */
+.progress {
+    height: 6px;
+    background: #f3b6cf;
+}
+.progress-bar {
+    background: #ff69b4;
+}
+
+/* NOTES */
+.note-card {
+    width: 100%;
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+    background: rgba(255,255,255,.95);
+    padding: 15px 18px;
+    border-radius: 18px;
+    margin-bottom: 15px;
+    box-shadow: 0 10px 25px rgba(255,105,180,.25);
+    text-align: left;
+
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all .8s ease;
+}
+
+
+.note-card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 3px solid #ff69b4;
+    object-fit: cover;
+}
+
+.note-name {
+    font-weight: bold;
+    color: #d63384;
+}
+
+.note-text {
+    font-style: italic;
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: justify;
+    text-justify: inter-word;
+}
+
+/* BUTTON */
+#openNotesBtn {
+    font-weight: bold;
+    box-shadow: 0 8px 20px rgba(255,105,180,.4);
+}
+
+/* CLICK LIGHT */
+#clickLight {
+    position: fixed;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(circle, rgba(255,182,193,.9), rgba(255,105,180,.5), transparent);
+    transform: translate(-50%, -50%) scale(0);
+    z-index: 999;
+}
+
+#clickLight.active {
+    animation: clickGlow 1.2s ease-out forwards;
+}
+
+@keyframes clickGlow {
+    0% { opacity:1; transform:translate(-50%,-50%) scale(0); }
+    70% { opacity:1; transform:translate(-50%,-50%) scale(15); }
+    100% { opacity:0; transform:translate(-50%,-50%) scale(25); }
+}
+
+/* RESPONSIVE HP */
+@media (max-width: 576px) {
+    .card {
+        padding: 15px !important;
+    }
+
+    h2 {
+        font-size: 1.4rem;
+    }
+
+    .note-text {
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container py-4">
+<div class="row justify-content-center">
+<div class="col-12 col-md-8">
+
+<div class="card p-4 text-center">
+
+<h2 class="fw-bold text-danger">💖 Special Gift For hkyo0 💖</h2>
+<p class="text-muted">tentang dimana jikalau di luar sedang hujan</p>
+<!-- MUSIC PLAYER -->
+<div class="music-player mt-3 d-flex align-items-center gap-3">
+
+    <!-- Play Button -->
+    <button class="play-btn" onclick="togglePlay()">
+        <i class="bi bi-play-fill" id="icon"></i>
+    </button>
+
+    <!-- Song Info -->
+    <div class="song-info flex-grow-1">
+        <div class="song-title">🎵 Lagu favorit </div>
+
+        <div class="progress mt-1" onclick="setProgress(event)">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+    </div>
+
+    <audio id="audio" loop>
+        <source src="uploads/Entry Four.mp3">
+    </audio>
+
+</div>
+      <img src="uploads/real.jpeg" class="img-fluid my-3">
+                <img src="uploads/firstmet.png" class="img-fluid my-3">
+                
+          
+                <img src="uploads/antartika.png" class="img-fluid my-3">
+                <img src="uploads/gunung1.png" class="img-fluid my-3">
+                <img src="uploads/gunung2.png" class="img-fluid my-3">
+                <img src="uploads/hidenseek.png" class="img-fluid my-3">
+                <img src="uploads/iv1.png" class="img-fluid my-3">
+                <img src="uploads/konsul.png" class="img-fluid my-3">
+                <img src="uploads/kurangterang.png" class="img-fluid my-3">
+                <img src="uploads/lowtaper.png" class="img-fluid my-3">
+                <img src="uploads/shawarma.png" class="img-fluid my-3">
+                <img src="uploads/triomancing.png" class="img-fluid my-3">
+            
+
+<video class="my-3" controls>
+<source src="uploads/arabic.mp4">
+</video>
+
+
+
+<!-- NOTES -->
+<div class="mt-4">
+<button id="openNotesBtn" class="btn btn-danger rounded-pill px-5 py-3">
+💌 Klik aku donk ada pesan nih
+</button>
+
+<div id="notesContainer" style="display:none;" class="mt-4">
+
+<div class="note-card">
+<img src="uploads/arybezir.png" class="avatar">
+<div>
+<div class="note-name">From AlkhRy anjing anjingan </div>
+<div class="note-text">"Makasih thank you ya gi udh mau jadi tmen gw. Thank u for always being understanding, kind, and generous. I hope we're friends foreva"</div>
+</div>
+</div>
+
+<div class="note-card">
+<img src="uploads/stelle.png" class="avatar">
+<div>
+<div class="note-name">puqi</div>
+<div class="note-text">"tahun 2025 sudah berakhir. i just want to say thank you ma friend sudah menghibur dan memberikan tawanya dan mendukung gw sekecil apapun"</div>
+</div>
+</div>
+
+<div class="note-card">
+    <img src="uploads/macanprofil.png" class="avatar">
+    <div>
+        <div class="note-name">siBangsat</div>
+        <div class="note-text">
+            "Terima kasih bro."
+        </div>
+    </div>
+</div>
+
+</div>
+</div>
+
+<p class="text-muted mt-4">🌸 Terima kasih Bro. 🌸</p>
+
+</div>
+</div>
+</div>
+</div>
+
+<div id="clickLight"></div>
+
+<script>
+const audio = document.getElementById("audio");
+const icon = document.getElementById("icon");
+const progressBar = document.getElementById("progressBar");
+
+function togglePlay(){
+    if(audio.paused){
+        audio.play();
+        icon.className = "bi bi-pause-fill";
+    } else {
+        audio.pause();
+        icon.className = "bi bi-play-fill";
+    }
+}
+
+audio.addEventListener("timeupdate", ()=>{
+    progressBar.style.width = (audio.currentTime / audio.duration) * 100 + "%";
+});
+
+function setProgress(e){
+    audio.currentTime = (e.offsetX / e.target.clientWidth) * audio.duration;
+}
+
+document.getElementById("openNotesBtn").onclick = (e)=>{
+    const light = document.getElementById("clickLight");
+    light.style.left = e.clientX + "px";
+    light.style.top = e.clientY + "px";
+    light.classList.remove("active");
+    void light.offsetWidth;
+    light.classList.add("active");
+
+    e.target.style.display="none";
+    document.getElementById("notesContainer").style.display="block";
+
+    document.querySelectorAll(".note-card").forEach((n,i)=>{
+        setTimeout(()=>n.classList.add("show"), i*500);
+    });
+}
+</script>
+
+</body>
+</html>

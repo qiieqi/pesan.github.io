@@ -1,0 +1,209 @@
+body {
+    background: linear-gradient(
+        -45deg,
+        #ffd6e8,
+        #fff0f6,
+        #ffe0f0,
+        #ffd1dc
+    );
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+@keyframes gradientBG {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+
+.container {
+    text-align: center;
+    background-color: white;
+    width: 70%;
+    margin: 50px auto;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+img {
+    width: 300px;
+    margin-top: 20px;
+    border-radius: 10px;
+}
+
+.note {
+    margin-top: 15px;
+    color: gray;
+    font-size: 14px;
+}
+.card p {
+    font-size: 15px;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 20px;
+}
+
+.note-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: rgba(255,255,255,0.9);
+    padding: 18px;
+    border-radius: 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 10px 25px rgba(255,105,180,.25);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.8s ease;
+}
+
+.note-card strong {
+    color: #d63384;
+}
+
+.note-card p {
+    margin: 5px 0 0;
+    font-size: 15px;
+}
+
+.avatar {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #ff69b4;
+}
+
+/* AKTIF SAAT MUNCUL */
+.note-card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+.hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.hearts::before,
+.hearts::after {
+    content: "💖 💕 💗 💓 💞";
+    position: absolute;
+    width: 100%;
+    animation: heartsFall 20s linear infinite;
+    opacity: 0.3;
+}
+
+.hearts::after {
+    animation-delay: 10s;
+}
+
+@keyframes heartsFall {
+    0% {
+        transform: translateY(-100%);
+    }
+    100% {
+        transform: translateY(100%);
+    }
+}
+
+/* pastikan konten di atas background */
+.container {
+    position: relative;
+    z-index: 1;
+}
+#opening {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg,#ffd6e8,#fff0f6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.opening-card {
+    background: rgba(255,255,255,.95);
+    padding: 40px;
+    border-radius: 35px;
+    box-shadow: 0 20px 40px rgba(255,105,180,.35);
+    animation: fadeOpen 1.5s ease;
+}
+
+@keyframes fadeOpen {
+    from { opacity:0; transform:scale(.9) }
+    to   { opacity:1; transform:scale(1) }
+}
+.note-text {
+    font-style: italic;
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: justify;
+    text-justify: inter-word;
+}
+@media (max-width: 576px) {
+    .note-text {
+        font-size: 13px;
+        line-height: 1.7;
+    }
+}
+
+
+.music-player {
+    background: rgba(255,255,255,0.85);
+    padding: 15px 20px;
+    border-radius: 30px;
+    box-shadow: 0 10px 30px rgba(255,105,180,.3);
+}
+
+.play-btn {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff69b4, #ff9ad5);
+    border: none;
+    color: white;
+    font-size: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 18px rgba(255,105,180,.5);
+}
+
+.song-title {
+    font-weight: 600;
+    color: #ff4f9a;
+    font-size: 16px;
+}
+
+.progress {
+    height: 6px;
+    background: #ffd6e8;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ff69b4, #ff9ad5);
+    border-radius: 10px;
+}
+#openNotesBtn {
+    font-size: 1.2rem;
+    padding: 14px 40px;
+    box-shadow: 0 10px 25px rgba(255, 105, 180, 0.5);
+}
